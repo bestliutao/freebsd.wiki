@@ -19,3 +19,6 @@
 cd /usr/ports/ports-mgmt/pkg
 make
 make install clean
+                       webmin   用户名 密码都是admin
+
+https://ywnz.com/linuxjc/4453.html
