@@ -22,3 +22,31 @@ make install clean
                        webmin   用户名 密码都是admin
 
 https://ywnz.com/linuxjc/4453.html
+
+                                  三换源
+               
+
+
+修改 pkg 源
+mkdir -p /usr/local/etc/pkg/repos
+vim /usr/local/etc/pkg/repos/FreeBSD.conf
+
+# content of FreeBSD.conf
+FreeBSD: {
+    url: "pkg+http://mirrors.ustc.edu.cn/freebsd-pkg/${ABI}/quarterly",
+#台湾源，快，推荐；latest表示软件最新版；如latest换成quarterly表示软件稳定版；
+}
+
+ mv /etc/pkg/FreeBSD.conf /etc/pkg/FreeBSD.conf.back
+修改 ports 源
+vim /etc/make.conf
+
+# content of make.conf
+FETCH_CMD=axel -n 10 -a
+DISABLE_SIZE=yes
+MASTER_SITE_OVERRIDE?=http://mirrors.ustc.edu.cn/freebsd-ports/distfiles/${DIST_SUBDIR}/
+修改 portsnap 源
+vim /etc/portsnap.conf
+
+# content of porsnap.conf
+SERVERNAME=porsnap.tw.freebsd.org
