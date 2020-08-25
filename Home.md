@@ -34,10 +34,14 @@ vim /usr/local/etc/pkg/repos/FreeBSD.conf
 # content of FreeBSD.conf
 FreeBSD: {
     url: "pkg+http://mirrors.ustc.edu.cn/freebsd-pkg/${ABI}/quarterly",
-#台湾源，快，推荐；latest表示软件最新版；如latest换成quarterly表示软件稳定版；
+#中科大源，快，推荐；latest表示软件最新版；如latest换成quarterly表示软件稳定版；
 }
+禁用系统级 pkg 源（推荐）：
+mv /etc/pkg/FreeBSD.conf /etc/pkg/FreeBSD.conf.back
+然后运行 pkg update -f 更新索引以生效。
 
- mv /etc/pkg/FreeBSD.conf /etc/pkg/FreeBSD.conf.back
+#完成后，可以pkg install axel试试效果
+
 修改 ports 源
 vim /etc/make.conf
 
