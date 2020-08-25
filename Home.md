@@ -53,4 +53,4 @@ MASTER_SITE_OVERRIDE?=http://mirrors.ustc.edu.cn/freebsd-ports/distfiles/${DIST_
 vim /etc/portsnap.conf
 
 # content of porsnap.conf
-SERVERNAME=porsnap.tw.freebsd.org
+SERVERNAME=porsnap.hshh.org
