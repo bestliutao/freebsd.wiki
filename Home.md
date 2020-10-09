@@ -59,3 +59,6 @@ SERVERNAME=porsnap.hshh.org
 安装PHP
 
 pkg install -y expect proftpd nginx-full bash php74 php74-bz2 php74-calendar php74-curl php74-dba php74-exif php74-gd php74-gettext php74-hash php74-iconv php74-imap php74-json php74-mbstring php74-mysqli php74-odbc php74-opcache php74-openssl php74-pspell php74-readline php74-session php74-sockets php74-sqlite3 php74-tidy php74-xml php74-xmlrpc php74-xsl php74-zip php74-zlib php74-filter
+
+
+pkg install bpytop 和thefuck
