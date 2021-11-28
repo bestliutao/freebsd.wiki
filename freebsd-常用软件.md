@@ -25,3 +25,47 @@ flush privileges; #这个刷新非常有必要，不让后面的ALTER就会报�
 
 设置空密码后，更新权限 再用下面语句改密码
 ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY '密码';
+
+
+https://docs.freebsd.org/en/articles/contributing/#ports-contributing
+=====
+Message from openjdk8-8.302.08.1_2:
+
+--
+This OpenJDK implementation requires fdescfs(5) mounted on /dev/fd and
+procfs(5) mounted on /proc.
+
+If you have not done it yet, please do the following:
+
+        mount -t fdescfs fdesc /dev/fd
+        mount -t procfs proc /proc
+
+0p[;/.,m nbvcxsw23456789op;/zser567890-[]jkgifopogfxdfg'dsa]\wASERTYUIO;'
+'DSAASdfghjkl;'
+'oisZdfghjkl;lhZ.vbnm,l.mnbvnm,.mnbvbnm,mnbv cfghjkjhgfcxdcfghjk90p;.,mnbv cswe456789p;.,mnbvcdsw23To make it permanent,[[mnbfr4you need the following lines in /etc/fstab:
+
+        fdesc   /dev/fd         fdescfs         rw      0       0
+        proc    /proc           procfs          rw      0       0
+
+root@bsd12:/usr/ports/ports-mgmt/pkg #
+一 修改web端口为9999
+cd /usr/local/apache-tomcat-9.0/conf 
+ee server.xml文件修改端口从8080到9999
+二 修改用户名密码
+
+ee  /usr/local/apache-tomcat-9.0/conf/tomcat-users.xml
+数据库用户名tomcat 密码dj*******
+<user username="tomcat" password="我是密码" roles="manager-gui,admin-gui,manager-jmx,manager-status"/>
+三 远程访问权限
+ee  /usr/local/apache-tomcat-9.0/webapps/manager/META-INF/context.xml
+ee  /usr/local/apache-tomcat-9.0/webapps/host-manager/META-INF/context.xml
+
+
+service tomcat9 restart
+http://140.246.232.151:9999/
+
+
+四 数据库mysql 8.0server 开放3306端口
+mysql  -u root -p
+ 密码dj*******
+ee  /root/db_root_pwd.txt
