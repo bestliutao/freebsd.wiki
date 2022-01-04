@@ -69,3 +69,20 @@ http://140.246.232.151:9999/
 mysql  -u root -p
  密码dj*******
 ee  /root/db_root_pwd.txt
+
+
+五  PHP 
+
+
+找不到执行脚本的路径，那我直接补全就好了嘛~那就把 /script 直接改成 /usr/local/www/nginx ，然后重启服务，再一试，果然好了。原来是默认的 nginx 配置文件中定义的 $document_root 的值不正确。改也很简单，直接把原配置中的 root html; 改成 root /usr/local/www/nginx ，然后把 fastcgi_param 改回 SCRIPT_FILENAME $document_root$fastcgi_script_name; ，
+
+       location ~ \.php$ {
+          
+           root /zfspool;           
+           fastcgi_pass  unix:/tmp/php-fpm.sock;
+                           
+           fastcgi_index  index.php;
+           # fastcgi_param  SCRIPT_FILENAME  /scripts$fastcgi_script_name;
+              fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;            
+include        fastcgi_params;
+        }
