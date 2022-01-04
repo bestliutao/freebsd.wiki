@@ -102,3 +102,26 @@ listen = /tmp/php-cgi.sock
 listen.owner = www
 listen.group = www
 listen.mode = 0660
+
+
+文件上传配置
+
+可以看到，我的配置文件在/etc/nginx/nginx.conf，修改这个文件，找到http，在里面添加配置项或者修改配置项
+
+http {
+        # 修改内容在这里哦
+}
+修改内容如下：
+
+send_timeout    60;
+
+fastcgi_connect_timeout 300;
+
+fastcgi_send_timeout 300;
+
+fastcgi_read_timeout 300;
+
+client_max_body_size 30m; 
+重新加载配置
+
+nginx -s reload
