@@ -86,3 +86,19 @@ ee  /root/db_root_pwd.txt
               fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;            
 include        fastcgi_params;
         }
+
+
+PHP配置/usr/local/etc/php-fpm.d/www.conf
+
+[www]
+user = www
+group = www
+
+;listen = 127.0.0.1:9000
+ （注释掉或删除，添加以下这一行/tmp/php-fpm.sock）
+listen = /tmp/php-cgi.sock
+
+开启以下三行
+listen.owner = www
+listen.group = www
+listen.mode = 0660
