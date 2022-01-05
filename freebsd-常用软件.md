@@ -125,3 +125,8 @@ client_max_body_size 30m;
 重新加载配置
 
 nginx -s reload
+
+
+      八测速
+服务端 iperf3 -s -D
+win客户端 iperf3 -c x.x.x.x -p 5201 -t 60 -P 10 -R
