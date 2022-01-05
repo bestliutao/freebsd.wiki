@@ -62,13 +62,13 @@ ee  /usr/local/apache-tomcat-9.0/webapps/host-manager/META-INF/context.xml
 
 
 service tomcat9 restart
-http://140.246.232.151:9999/
+http://你的IP或者域名:9999/
 
 
 四 数据库mysql 8.0server 开放3306端口
 mysql  -u root -p
- 密码dj*******
-ee  /root/db_root_pwd.txt
+ 密码
+cat /root/db_root_pwd.txt
 
 
 五  PHP 
