@@ -31,17 +31,29 @@ writ only=true
 root:12345678          //格式：授权账户用户名：密码
 6：修改数据文件权限
 # chmod 600 /etc/rsyncd_users.db
+
+chmod 600 /etc/rsyncd.conf
 7：rsync的服务名是rsyncd，启动rsync服务程序
 # rsync --daemon    //启动服务
  
-# sysnc rsyncd_enable="YES"  //设置开机自启动
+# sysrc rsyncd_enable="YES"  //设置开机自启动
  
 # /usr/local/etc/rc.d/rsyncd start //启动服务
 8：查看rsync运行端口号
 # sockstat | grep rsync
          7 中国电信云端的freebsd 13，同步到本地主机命令如下
-rsync -avz root@140.246.232.151::testcom /zfspool
+远端数据过来 rsync -avz root@140.246.232.151::testcom /zfspool
 
+本地228freebsd数据过去rsync -avzr /zfspool/ root@140.246.232.151::testcom
+
+
+cetos os 数据 传输过去
+甲骨文数据 过去rsync -vzrtopg --progress /s/ root@140.246.232.151::testcom
+图创数据过去  rsync -vzrtopg --progress /opt/tcsoft/ root@140.246.232.151::testcom
+  \
+
+
+其他参数
 
 #  rsync  -av  /test/  /backup                               --本机上的同步，把/test目录下的内容同步到/backup目录下(包括隐藏文件)
 #  rsync  -av  /test/  192.168.1.20:/backup          --把本地的/test目录内容，同步到远端191.168.1.10的/backup目录下
