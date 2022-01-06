@@ -48,8 +48,8 @@ chmod 600 /etc/rsyncd.conf
 
 
 cetos os 数据 传输过去
-甲骨文数据 过去rsync -vzrtopg --progress /s/ root@140.246.232.151::testcom
-图创数据过去  rsync -vzrtopg --progress /opt/tcsoft/ root@140.246.232.151::testcom
+甲骨文数据 过去rsync -vzrtopg --progress /s root@140.246.232.151::testcom
+图创数据过去  rsync -vzrtopg --progress /opt/tcsoft root@140.246.232.151::testcom
   \
 
 
