@@ -42,3 +42,17 @@ root:12345678          //格式：授权账户用户名：密码
          7 中国电信云端的freebsd 13，同步到本地主机命令如下
 rsync -avz root@140.246.232.151::testcom /zfspool
 
+
+#  rsync  -av  /test/  /backup                               --本机上的同步，把/test目录下的内容同步到/backup目录下(包括隐藏文件)
+#  rsync  -av  /test/  192.168.1.20:/backup          --把本地的/test目录内容，同步到远端191.168.1.10的/backup目录下
+
+#  rsync  -av  192.168.1.20:/backup/  /backup/   --把远端192.168.1.20的/backup目录下的内容同步到本地的/backup目录
+
+（注意：路径写法的区别！原目录后面加不加/也影响你的同步目录；没加/，就是将目录本身同步过去；目录加/，就是将目录里的内容同步过去！）
+
+#  rsync  -av  /home  --exclude=abc  /backup    --将/home目录下除了abc其他内容都同步到/backup目录下
+
+#  rsync  -a  --delete  /backup/  /test/                 --如果同步后，源主机中有文件删除了，这时要想目标主机与源主机的内容保持一致，可以使用--delete参数进行同步
+-----------------------------------
+
+
