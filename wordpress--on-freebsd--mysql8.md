@@ -1,7 +1,5 @@
  create database wordpress;
-
-CREATE USER wpuser@localhost IDENTIFIED BY 'password';
-
+ALTER USER 'wpuser'@'localhost' IDENTIFIED WITH mysql_native_password BY '你的密码';
 GRANT ALL PRIVILEGES ON wordpress.* TO wpuser@localhost；
 FLUSH PRIVILEGES;
    比如root:z
