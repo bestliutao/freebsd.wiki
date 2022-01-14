@@ -124,6 +124,11 @@ fastcgi_read_timeout 300;
 client_max_body_size 30m; 
 重新加载配置
 
+
+下载整站 
+wget -r -p -np -k http://42.123.116.183:8082/list-1153531755759540.html
+
+
 nginx -s reload
 
 
